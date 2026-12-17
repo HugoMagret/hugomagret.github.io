@@ -2,132 +2,29 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex, follow">
-  <title>Hugo Magret – Portfolio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Feuilles de style -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-fr="Projets – Hugo Magret" data-en="Projects – Hugo Magret">Projets – Hugo Magret</title>
+  <meta name="description" content="Portfolio de Hugo Magret : développeur, architectures logicielles, mobile hybride et API REST.">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/style.css">
-  <!-- Font Awesome (icônes) -->
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-
-  <!-- Fond animé (canvas) -->
-  <canvas id="bg"></canvas>
-
-  <!-- Sélecteur de langue FR/EN -->
-  <div id="lang-switch">
-    <button id="btn-fr" class="lang-btn active" title="Français">
-      <img src="https://images.emojiterra.com/google/noto-emoji/unicode-16.0/color/svg/1f1eb-1f1f7.svg" alt="FR" width="40" height="40">
-    </button>
-    <button id="btn-en" class="lang-btn" title="English">
-      <img src="https://emojigraph.org/media/google/flag-united-kingdom_1f1ec-1f1e7.png" alt="EN" width="40" height="40">
-    </button>
-  </div>
-
-  <!-- Header principal -->
-  <header class="hero">
-    <h1 class="hero-name">Hugo Magret</h1>
-    <p class="hero-tagline">Coder le futur, une ligne à la fois.</p>
-  </header>
-
-  <!-- Section Projets -->
-  <main class="projects-section">
-    <h2>Mes Projets</h2>
-
-    <article class="project-card reveal-on-scroll">
-      <div class="project-info">
-        <h2>Moteur de Jeu vidéo (Tower Defense)</h2>
-        <p>Développement en C++ d'un jeu vidéo exploitant la bibliothèque multimédia SFML. Implémentation d'une architecture orientée objet pour un moteur gérant les collisions matérielles, l'affichage de sprites dynamiques et la logique de pathfinding des entités par vagues.</p>
-        <div class="tech-stack">
-          <span>C++</span>
-          <span>SFML</span>
-          <span>POO</span>
-        </div>
-        <div class="project-links">
-          <a href="#" target="_blank"><i class="fab fa-github"></i> Code</a>
-        </div>
-      </div>
-      <div class="project-demo">
-        <i class="fas fa-gamepad demo-placeholder"></i>
-      </div>
-    </article>
-
-    <article class="project-card reveal-on-scroll">
-      <div class="project-info">
-        <h2>Génie Logiciel : Réponse à Appel d'Offres</h2>
-        <p>Analyse des spécifications fonctionnelles pour le parc Terra Botanica. Modélisation UML de l'architecture logicielle, exécution d'un benchmark concurrentiel, définition du chiffrage et déploiement d'une maquette interactive.</p>
-        <div class="tech-stack">
-          <span>UML</span>
-          <span>WordPress</span>
-          <span>Gestion de projet</span>
-        </div>
-        <div class="project-links">
-          <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Maquette</a>
-        </div>
-      </div>
-      <div class="project-demo">
-        <i class="fas fa-leaf demo-placeholder"></i>
-      </div>
-    </article>
-
-    <article class="project-card reveal-on-scroll">
-      <div class="project-info">
-        <h2>Système Expert (Intelligence Artificielle)</h2>
-        <p>Conception d'un moteur d'inférence d'ordre Zéro+ intégrant les algorithmes de résolution par chaînage avant et arrière. Déploiement de modules de gestion de conflits et de contrôle de la cohérence d'une base de connaissances.</p>
-        <div class="tech-stack">
-          <span>IA</span>
-          <span>Algorithmique</span>
-        </div>
-        <div class="project-links">
-          <a href="#" target="_blank"><i class="fab fa-github"></i> Code</a>
-        </div>
-      </div>
-      <div class="project-demo">
-        <i class="fas fa-brain demo-placeholder"></i>
-      </div>
-    </article>
-
-    <article class="project-card reveal-on-scroll">
-      <div class="project-info">
-        <h2>Application Mobile Native</h2>
-        <p>Programmation d'une application Android en Kotlin. Mise en œuvre d'une base de données locale pour la persistance de l'information, gestion du cycle de vie des activités et exécution des algorithmes de priorisation asynchrone.</p>
-        <div class="tech-stack">
-          <span>Kotlin</span>
-          <span>Android Studio</span>
-        </div>
-        <div class="project-links">
-          <a href="#" target="_blank"><i class="fab fa-github"></i> Code</a>
-        </div>
-      </div>
-      <div class="project-demo">
-        <i class="fas fa-mobile-alt demo-placeholder"></i>
-      </div>
-    </article>
-  </main>
-
-  <!-- Footer fixe -->
-  <footer>
-    <div class="footer-left">
-      Hugo Magret – 2025 All rights reserved
-    </div>
-    <nav class="footer-center circle-menu">
-        <a href="projets.html" class="nav-item"><i class="fas fa-folder-open"></i></a>
-        <a href="cv.html" class="nav-item"><i class="fas fa-file-alt"></i></a>
-        <a href="../index.html" class="nav-item"><i class="fas fa-home"></i></a>
-        <a href="about.html" class="nav-item"><i class="fas fa-user"></i></a>
-        <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i></a>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="../index.html">Hugo <i>Magret</i></a>
+    <nav class="menu" aria-label="Principale"><a href="../html/projets.html" aria-current="page" data-fr="Projets" data-en="Projects">Projets</a><a href="../html/cv.html" data-fr="CV" data-en="Resume">CV</a><a href="../html/about.html" data-fr="À propos" data-en="About">À propos</a><a href="../html/contact.html" data-fr="Contact" data-en="Contact">Contact</a>
+      <span class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button></span>
     </nav>
-
-    <div class="footer-right social">
-      <a href="https://www.linkedin.com/in/hugo-magret-384429269" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
-      <a href="https://github.com/HugoMagret" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
-      <a href="https://www.chess.com/member/hugo0304" target="_blank" rel="noopener"><i class="fas fa-chess"></i></a>
-    </div>
-  </footer>
-
-  <!-- Script principal -->
+  </div></header>
+  <main><div class="wrap">
+    <p class="eyebrow" data-fr="Réalisations" data-en="Work">Réalisations</p>
+    <h1 style="font-size:clamp(2.6rem,9vw,5rem)" data-fr="Mes Projets" data-en="My Projects">Mes Projets</h1>
+    <div class="cards wide"><a class="card" href="https://alumrof.fr" target="_blank" rel="noopener"><span class="num">01</span><h3 data-fr="alumrof.fr" data-en="alumrof.fr">alumrof.fr</h3><p data-fr="Ma vitrine personnelle et Le Foyer, application privée pour la famille : chat avec fichiers, agenda partagé, repas et courses (PWA installable)." data-en="My personal showcase and Le Foyer, a private family app: chat with files, shared calendar, meals and shopping (installable PWA).">Ma vitrine personnelle et Le Foyer, application privée pour la famille : chat avec fichiers, agenda partagé, repas et courses (PWA installable).</p><div class="proj-tags"><span>JavaScript</span><span>PWA</span><span>Supabase</span></div><div class="meta"><span data-fr="En ligne" data-en="Live">En ligne</span><span class="arr">↗</span></div></a><div class="card"><span class="num">02</span><h3 data-fr="Moteur de Jeu vidéo (Tower Defense)" data-en="Video Game Engine (Tower Defense)">Moteur de Jeu vidéo (Tower Defense)</h3><p data-fr="Développement en C++ d&#x27;un jeu vidéo exploitant la bibliothèque multimédia SFML. Implémentation d&#x27;une architecture orientée objet pour un moteur gérant les collisions matérielles, l&#x27;affichage de sprites dynamiques et la logique de pathfinding des entités par vagues." data-en="C++ development of a video game using the SFML multimedia library. Object-oriented architecture implementation for an engine handling hardware collisions, dynamic sprite rendering, and wave-based entity pathfinding logic.">Développement en C++ d&#x27;un jeu vidéo exploitant la bibliothèque multimédia SFML. Implémentation d&#x27;une architecture orientée objet pour un moteur gérant les collisions matérielles, l&#x27;affichage de sprites dynamiques et la logique de pathfinding des entités par vagues.</p><div class="proj-tags"><span>C++</span><span>SFML</span><span>POO</span></div></div><div class="card"><span class="num">03</span><h3 data-fr="Génie Logiciel : Réponse à Appel d&#x27;Offres" data-en="Software Engineering: Call for Tenders">Génie Logiciel : Réponse à Appel d&#x27;Offres</h3><p data-fr="Analyse des spécifications fonctionnelles pour le parc Terra Botanica. Modélisation UML de l&#x27;architecture logicielle, exécution d&#x27;un benchmark concurrentiel, définition du chiffrage et déploiement d&#x27;une maquette interactive." data-en="Functional specifications analysis for the Terra Botanica park. UML modeling of the software architecture, competitive benchmark execution, cost estimation definition, and interactive mockup deployment.">Analyse des spécifications fonctionnelles pour le parc Terra Botanica. Modélisation UML de l&#x27;architecture logicielle, exécution d&#x27;un benchmark concurrentiel, définition du chiffrage et déploiement d&#x27;une maquette interactive.</p><div class="proj-tags"><span>UML</span><span>WordPress</span><span>Gestion de projet</span></div></div><div class="card"><span class="num">04</span><h3 data-fr="Système Expert (Intelligence Artificielle)" data-en="Expert System (Artificial Intelligence)">Système Expert (Intelligence Artificielle)</h3><p data-fr="Conception d&#x27;un moteur d&#x27;inférence d&#x27;ordre Zéro+ intégrant les algorithmes de résolution par chaînage avant et arrière. Déploiement de modules de gestion de conflits et de contrôle de la cohérence d&#x27;une base de connaissances." data-en="Design of a Zero+ order inference engine integrating forward and backward chaining resolution algorithms. Deployment of conflict management modules and knowledge base consistency control.">Conception d&#x27;un moteur d&#x27;inférence d&#x27;ordre Zéro+ intégrant les algorithmes de résolution par chaînage avant et arrière. Déploiement de modules de gestion de conflits et de contrôle de la cohérence d&#x27;une base de connaissances.</p><div class="proj-tags"><span>IA</span><span>Algorithmique</span></div></div><div class="card"><span class="num">05</span><h3 data-fr="Application Mobile Native" data-en="Native Mobile Application">Application Mobile Native</h3><p data-fr="Programmation d&#x27;une application Android en Kotlin. Mise en œuvre d&#x27;une base de données locale pour la persistance de l&#x27;information, gestion du cycle de vie des activités et exécution des algorithmes de priorisation asynchrone." data-en="Android application programming in Kotlin. Implementation of a local database for data persistence, activity lifecycle management, and execution of asynchronous prioritization algorithms.">Programmation d&#x27;une application Android en Kotlin. Mise en œuvre d&#x27;une base de données locale pour la persistance de l&#x27;information, gestion du cycle de vie des activités et exécution des algorithmes de priorisation asynchrone.</p><div class="proj-tags"><span>Kotlin</span><span>Android Studio</span></div></div></div>
+  </div></main>
+  <footer class="foot"><div class="wrap">
+    <p data-fr="Hugo Magret – 2025 Tous droits réservés" data-en="Hugo Magret – 2025 All rights reserved">Hugo Magret – 2025 Tous droits réservés</p>
+    <p><a href="https://www.linkedin.com/in/hugo-magret-384429269" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/HugoMagret" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.chess.com/member/hugo0304" target="_blank" rel="noopener">Chess.com</a> · <a href="https://alumrof.fr" target="_blank" rel="noopener">alumrof.fr</a></p>
+  </div></footer>
   <script src="../js/script.js"></script>
 </body>
 </html>

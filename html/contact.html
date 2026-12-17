@@ -2,92 +2,38 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex, follow">
-  <title>Hugo Magret – Portfolio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Feuilles de style -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-fr="Contact – Hugo Magret" data-en="Contact – Hugo Magret">Contact – Hugo Magret</title>
+  <meta name="description" content="Portfolio de Hugo Magret : développeur, architectures logicielles, mobile hybride et API REST.">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/style.css">
-  <!-- Font Awesome (icônes) -->
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-
-  <!-- Fond animé (canvas) -->
-  <canvas id="bg"></canvas>
-
-  <!-- Sélecteur de langue FR/EN -->
-  <div id="lang-switch">
-    <button id="btn-fr" class="lang-btn active" title="Français">
-      <img src="https://images.emojiterra.com/google/noto-emoji/unicode-16.0/color/svg/1f1eb-1f1f7.svg" alt="FR" width="40" height="40">
-    </button>
-    <button id="btn-en" class="lang-btn" title="English">
-      <img src="https://emojigraph.org/media/google/flag-united-kingdom_1f1ec-1f1e7.png" alt="EN" width="40" height="40">
-    </button>
-  </div>
-
-  <!-- Header principal -->
-  <header class="hero">
-    <h1 class="hero-name">Hugo Magret</h1>
-    <p class="hero-tagline">Coder le futur, une ligne à la fois.</p>
-  </header>
-
-  <!-- Section Contact -->
-  <main class="contact-section">
-    <h2>Entrons en Contact</h2>
-    <p class="subtitle">Discutons de votre projet</p>
-
-    <form class="contact-form" id="contactForm" action="https://formspree.io/f/xzzjojbz" method="POST">
-  <!-- Champ honeypot (anti-spam) -->
-      <input type="text" name="_gotcha" style="display:none">
-      
-  <!-- Page de succès (redirection après envoi) -->
-  <input type="hidden" name="_next" value="https://hugomagret.github.io/html/contact.html?success=true">
-      
-      <div class="form-group">
-        <label for="name">Nom</label>
-        <input type="text" id="name" name="name" required placeholder="Votre nom complet">
-      </div>
-
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required placeholder="votre.email@exemple.com">
-      </div>
-
-      <div class="form-group">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" required placeholder="Décrivez votre projet ou votre question..."></textarea>
-      </div>
-
-      <button type="submit" class="submit-btn">
-        <i class="fas fa-paper-plane"></i> Envoyer le Message
-      </button>
-    </form>
-
-    <div class="form-message" id="formMessage"></div>
-  </main>
-
-  <!-- Footer fixe -->
-  <footer>
-    <div class="footer-left">
-      Hugo Magret – 2025 All rights reserved
-    </div>
-    <nav class="footer-center circle-menu">
-        <a href="projets.html" class="nav-item"><i class="fas fa-folder-open"></i></a>
-        <a href="cv.html" class="nav-item"><i class="fas fa-file-alt"></i></a>
-        <a href="../index.html" class="nav-item"><i class="fas fa-home"></i></a>
-        <a href="about.html" class="nav-item"><i class="fas fa-user"></i></a>
-        <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i></a>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="../index.html">Hugo <i>Magret</i></a>
+    <nav class="menu" aria-label="Principale"><a href="../html/projets.html" data-fr="Projets" data-en="Projects">Projets</a><a href="../html/cv.html" data-fr="CV" data-en="Resume">CV</a><a href="../html/about.html" data-fr="À propos" data-en="About">À propos</a><a href="../html/contact.html" aria-current="page" data-fr="Contact" data-en="Contact">Contact</a>
+      <span class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button></span>
     </nav>
-
-    <div class="footer-right social">
-      <a href="https://www.linkedin.com/in/hugo-magret-384429269" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
-      <a href="https://github.com/HugoMagret" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
-      <a href="https://www.chess.com/member/hugo0304" target="_blank" rel="noopener"><i class="fas fa-chess"></i></a>
-    </div>
-  </footer>
-
-  <!-- Script principal -->
+  </div></header>
+  <main><div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1 style="font-size:clamp(2.6rem,9vw,5rem)" data-fr="Entrons en Contact" data-en="Let's Get in Touch">Entrons en Contact</h1>
+    <p class="lead" data-fr="Discutons de votre projet" data-en="Let's discuss your project">Discutons de votre projet</p>
+    <div class="notice" id="sent" hidden><span data-fr="Merci ! Votre message a bien été envoyé." data-en="Thank you! Your message has been sent.">Merci ! Votre message a bien été envoyé.</span></div>
+    <form class="form" action="https://formspree.io/f/xzzjojbz" method="POST">
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_next" value="https://hugomagret.github.io/html/contact.html?success=true">
+      <label><span data-fr="Nom" data-en="Name">Nom</span><input type="text" name="name" required autocomplete="name" data-ph-fr="Votre nom complet" data-ph-en="Your full name" placeholder="Votre nom complet"></label>
+      <label><span>Email</span><input type="email" name="email" required autocomplete="email" data-ph-fr="votre.email@exemple.com" data-ph-en="your.email@example.com" placeholder="votre.email@exemple.com"></label>
+      <label><span>Message</span><textarea name="message" required data-ph-fr="Décrivez votre projet ou votre question…" data-ph-en="Describe your project or question…" placeholder="Décrivez votre projet ou votre question…"></textarea></label>
+      <button class="btn primary" type="submit" data-fr="Envoyer le Message" data-en="Send Message">Envoyer le Message</button>
+    </form>
+  </div></main>
+  <footer class="foot"><div class="wrap">
+    <p data-fr="Hugo Magret – 2025 Tous droits réservés" data-en="Hugo Magret – 2025 All rights reserved">Hugo Magret – 2025 Tous droits réservés</p>
+    <p><a href="https://www.linkedin.com/in/hugo-magret-384429269" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/HugoMagret" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.chess.com/member/hugo0304" target="_blank" rel="noopener">Chess.com</a> · <a href="https://alumrof.fr" target="_blank" rel="noopener">alumrof.fr</a></p>
+  </div></footer>
   <script src="../js/script.js"></script>
 </body>
 </html>

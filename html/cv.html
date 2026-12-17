@@ -2,121 +2,32 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex, follow">
-  <title>Hugo Magret – Portfolio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Feuilles de style -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-fr="CV – Hugo Magret" data-en="Resume – Hugo Magret">CV – Hugo Magret</title>
+  <meta name="description" content="Portfolio de Hugo Magret : développeur, architectures logicielles, mobile hybride et API REST.">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/style.css">
-  <!-- Font Awesome (icônes) -->
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-
-  <!-- Fond animé (canvas) -->
-  <canvas id="bg"></canvas>
-
-  <!-- Sélecteur de langue FR/EN -->
-  <div id="lang-switch">
-    <button id="btn-fr" class="lang-btn active" title="Français">
-      <img src="https://images.emojiterra.com/google/noto-emoji/unicode-16.0/color/svg/1f1eb-1f1f7.svg" alt="FR" width="40" height="40">
-    </button>
-    <button id="btn-en" class="lang-btn" title="English">
-      <img src="https://emojigraph.org/media/google/flag-united-kingdom_1f1ec-1f1e7.png" alt="EN" width="40" height="40">
-    </button>
-  </div>
-
-  <!-- Header principal -->
-  <header class="hero">
-    <h1 class="hero-name">Hugo Magret</h1>
-    <p class="hero-tagline">Coder le futur, une ligne à la fois.</p>
-  </header>
-
-  <!-- Section CV -->
-  <main class="cv-section">
-    <h2>Mon CV</h2>
-    
-    <div class="cv-viewer">
-      <div class="cv-controls">
-        <a id="cvViewLink" href="../images/cv.pdf" target="_blank">
-          <i class="fas fa-eye"></i> Visualiser
-        </a>
-        <a id="cvDownloadLink" href="../images/cv.pdf" download="CV_Hugo_Magret.pdf">
-          <i class="fas fa-download"></i> Télécharger
-        </a>
-      </div>
-      <iframe id="cvEmbed" class="cv-embed" src="../images/cv.pdf" type="application/pdf">
-        <p>Votre navigateur ne peut pas afficher le PDF. 
-        <a id="cvFallbackLink" href="../images/cv.pdf" target="_blank">Cliquez ici pour le télécharger</a>.</p>
-      </iframe>
-    </div>
-
-    <script>
-  // Garantir que le CV affiché correspond à la langue choisie dans localStorage
-      (function(){
-        const view = document.getElementById('cvViewLink');
-        const dl = document.getElementById('cvDownloadLink');
-        const embed = document.getElementById('cvEmbed');
-        const fallback = document.getElementById('cvFallbackLink');
-
-        function applyLang(lang){
-          const href = (lang === 'en') ? '../images/cv_anglais.pdf' : '../images/cv.pdf';
-          if(view) view.setAttribute('href', href);
-          if(dl) { dl.setAttribute('href', href); dl.setAttribute('download', lang === 'en' ? 'CV_Hugo_Magret_EN.pdf' : 'CV_Hugo_Magret_FR.pdf'); }
-          if(embed) embed.setAttribute('src', href);
-          if(fallback) fallback.setAttribute('href', href);
-        }
-
-        // application initiale de la langue sauvegardée
-        try{ const lang = localStorage.getItem('preferredLanguage') || 'fr'; applyLang(lang); }catch(e){}
-
-        // Écouter les changements de storage provenant d'autres onglets et appliquer la langue
-        window.addEventListener('storage', (e)=>{
-          if(e.key === 'preferredLanguage') applyLang(e.newValue || 'fr');
-        });
-      })();
-    </script>
-
-    <!-- Certifications -->
-    <section class="certifications">
-      <h3>Certifications</h3>
-      <div class="cert-grid">
-        <div class="cert-card">
-          <i class="fas fa-certificate"></i>
-          <h4>Certification Pix</h4>
-          <p>
-            Certification officielle des compétences numériques reconnue par l'État français.
-            Niveau avancé en développement, sécurité et gestion de données.
-          </p>
-          <p style="margin-top: 15px; color: var(--accent);">
-            <strong>Date d'obtention :</strong> 2024
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer fixe -->
-  <footer>
-    <div class="footer-left">
-      Hugo Magret – 2025 All rights reserved
-    </div>
-    <nav class="footer-center circle-menu">
-        <a href="projets.html" class="nav-item"><i class="fas fa-folder-open"></i></a>
-        <a href="cv.html" class="nav-item"><i class="fas fa-file-alt"></i></a>
-        <a href="../index.html" class="nav-item"><i class="fas fa-home"></i></a>
-        <a href="about.html" class="nav-item"><i class="fas fa-user"></i></a>
-        <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i></a>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="../index.html">Hugo <i>Magret</i></a>
+    <nav class="menu" aria-label="Principale"><a href="../html/projets.html" data-fr="Projets" data-en="Projects">Projets</a><a href="../html/cv.html" aria-current="page" data-fr="CV" data-en="Resume">CV</a><a href="../html/about.html" data-fr="À propos" data-en="About">À propos</a><a href="../html/contact.html" data-fr="Contact" data-en="Contact">Contact</a>
+      <span class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button></span>
     </nav>
-
-    <div class="footer-right social">
-      <a href="https://www.linkedin.com/in/hugo-magret-384429269" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
-      <a href="https://github.com/HugoMagret" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
-      <a href="https://www.chess.com/member/hugo0304" target="_blank" rel="noopener"><i class="fas fa-chess"></i></a>
-    </div>
-  </footer>
-
-  <!-- Script principal -->
+  </div></header>
+  <main><div class="wrap">
+    <p class="eyebrow">CV</p>
+    <h1 style="font-size:clamp(2.6rem,9vw,5rem)" data-fr="Mon CV" data-en="My Resume">Mon CV</h1>
+    <div class="cv-controls"><a class="btn primary" data-href-fr="../images/cv.pdf" data-href-en="../images/cv_anglais.pdf" href="../images/cv.pdf" target="_blank" rel="noopener" data-fr="Visualiser" data-en="View">Visualiser</a><a class="btn ghost" data-href-fr="../images/cv.pdf" data-href-en="../images/cv_anglais.pdf" href="../images/cv.pdf" download data-fr="Télécharger" data-en="Download">Télécharger</a></div>
+    <iframe class="cv-frame" title="CV" data-href-fr="../images/cv.pdf" data-href-en="../images/cv_anglais.pdf" src="../images/cv.pdf"></iframe>
+    <section class="block"><header><h2 data-fr="Certifications" data-en="Certifications">Certifications</h2></header>
+      <div class="cert"><h3 data-fr="Certification Pix" data-en="Pix Certification">Certification Pix</h3><p data-fr="Certification officielle des compétences numériques reconnue par l'État français. Niveau avancé en développement, sécurité et gestion de données." data-en="Official digital skills certification recognized by the French government. Advanced level in development, security and data management.">Certification officielle des compétences numériques reconnue par l'État français. Niveau avancé en développement, sécurité et gestion de données.</p><p><span data-fr="Date d'obtention :" data-en="Date obtained:">Date d'obtention :</span> <strong>2024</strong></p></div></section>
+  </div></main>
+  <footer class="foot"><div class="wrap">
+    <p data-fr="Hugo Magret – 2025 Tous droits réservés" data-en="Hugo Magret – 2025 All rights reserved">Hugo Magret – 2025 Tous droits réservés</p>
+    <p><a href="https://www.linkedin.com/in/hugo-magret-384429269" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/HugoMagret" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.chess.com/member/hugo0304" target="_blank" rel="noopener">Chess.com</a> · <a href="https://alumrof.fr" target="_blank" rel="noopener">alumrof.fr</a></p>
+  </div></footer>
   <script src="../js/script.js"></script>
 </body>
 </html>

@@ -1,88 +1,14 @@
-// Service Worker : cache statique pour fonctionnement offline
-const CACHE_NAME = 'hugo-portfolio-v1';
-const ASSETS_TO_CACHE = [
-  '/',
-  '/index.html',
-  '/css/style.css',
-  '/js/script.js',
-  '/html/about.html',
-  '/html/contact.html',
-  '/html/cv.html',
-  '/html/projets.html',
-  '/images/cv.pdf',
-  '/images/cv_anglais.pdf',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
-];
+// Service worker : fonctionne hors ligne. Réseau d'abord (le site à jour s'affiche toujours), cache en secours.
+const CACHE_NAME = 'hugo-portfolio-v2';
+const ASSETS = ['/', '/index.html', '/css/style.css', '/js/script.js', '/html/about.html', '/html/contact.html', '/html/cv.html', '/html/projets.html', '/images/favicon.svg'];
 
-// Installation : mettre en cache les assets statiques
-self.addEventListener('install', (event) => {
-  console.log('Service Worker : installation et caching des assets');
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE).catch((err) => {
-        console.warn('Certains assets n\'ont pas pu être cachés :', err);
-      });
-    })
-  );
-  self.skipWaiting(); // Activer immédiatement
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS).catch(() => {})).then(() => self.skipWaiting())); });
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-
-// Activation : nettoyer anciens caches
-self.addEventListener('activate', (event) => {
-  console.log('Service Worker : activation et nettoyage ancien cache');
-  event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            console.log('Suppression ancien cache :', cacheName);
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
-  );
-  self.clients.claim(); // Prendre le contrôle
-});
-
-// Fetch : stratégie "cache first, network fallback"
-self.addEventListener('fetch', (event) => {
-  // Ignorer les requêtes non-GET
-  if (event.request.method !== 'GET') return;
-
-  // Ignorer les requêtes externe (non-same-origin)
-  if (!event.request.url.startsWith(self.location.origin)) return;
-
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      // Retourner le cache s'il existe
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-
-      // Sinon, faire la requête réseau
-      return fetch(event.request)
-        .then((response) => {
-          // Cacher la réponse si success
-          if (response && response.status === 200 && response.type !== 'error') {
-            const responseToCache = response.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, responseToCache);
-            });
-          }
-          return response;
-        })
-        .catch(() => {
-          // Si offline et pas en cache, retourner une page de secours (optionnel)
-          console.warn('Fetch failed; returning offline version if available');
-          return new Response('Vous êtes offline. Veuillez vous reconnecter.', {
-            status: 503,
-            statusText: 'Service Unavailable',
-            headers: new Headers({
-              'Content-Type': 'text/plain'
-            })
-          });
-        });
-    })
-  );
+self.addEventListener('fetch', (e) => {
+  const r = e.request;
+  if (r.method !== 'GET' || !r.url.startsWith(self.location.origin)) return;
+  e.respondWith(fetch(r).then((res) => { if (res && res.status === 200) { const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put(r, copy)); } return res; })
+    .catch(() => caches.match(r).then((hit) => hit || new Response('Vous êtes hors ligne. / You are offline.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }))));
 });

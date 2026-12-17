@@ -2,172 +2,37 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex, follow">
-  <title>Hugo Magret – Portfolio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Feuille de style -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-fr="Hugo Magret – Portfolio" data-en="Hugo Magret – Portfolio">Hugo Magret – Portfolio</title>
+  <meta name="description" content="Portfolio de Hugo Magret : développeur, architectures logicielles, mobile hybride et API REST.">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
-  <!-- Font Awesome (icônes) -->
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-  <!-- Fond animé -->
-  <canvas id="bg"></canvas>
-
-  <!-- Sélecteur de langue FR/EN -->
-  <div id="lang-switch">
-    <button id="btn-fr" class="lang-btn active" title="Français">
-      <img src="https://images.emojiterra.com/google/noto-emoji/unicode-16.0/color/svg/1f1eb-1f1f7.svg" alt="FR" width="40" height="40">
-    </button>
-    <button id="btn-en" class="lang-btn" title="English">
-      <img src="https://emojigraph.org/media/google/flag-united-kingdom_1f1ec-1f1e7.png" alt="EN" width="40" height="40">
-    </button>
-  </div>
-
-  <!-- Héros -->
-  <main id="pjax-content">
-  <!-- Héros (section) -->
-    <header class="hero">
-      <h1 class="hero-name">Hugo Magret</h1>
-      <p id="hero-tagline" class="hero-tagline">Coder le futur, une ligne à la fois.</p>
-    </header>
-
-    <!-- Console fixe -->
-    <section class="console-container">
-      <div class="console-header">
-        <span class="dot red"></span>
-        <span class="dot yellow"></span>
-        <span class="dot green"></span>
-      </div>
-      <div id="console-body" class="console-body"></div>
-    </section>
-
-    <!-- Expertise -->
-    <section class="expertise">
-      <h2 class="reveal-on-scroll" data-fr="Compétences Techniques" data-en="Technical Skills" style="font-size:2.7rem;font-weight:900;color:var(--accent);margin-bottom:2.5rem;text-transform:uppercase;letter-spacing:2px;">Compétences Techniques</h2>
-
-    <!-- 1. Langages & Web -->
-    <div class="exp-category reveal-on-scroll" style="margin-bottom:20px;">
-      <h3 data-fr="Langages & Web" data-en="Languages & Web" style="font-size:1.35rem;font-weight:700;color:var(--fg);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Langages & Web</h3>
-      <div class="icons-grid">
-        <a href="https://fr.wikipedia.org/wiki/Java_(langage)" target="_blank" class="icon" data-tooltip="Java"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="56" height="56" alt="Java"/></a>
-        <a href="https://fr.wikipedia.org/wiki/JavaScript" target="_blank" class="icon" data-tooltip="JavaScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="56" height="56" alt="JavaScript"/></a>
-        <a href="https://fr.wikipedia.org/wiki/TypeScript" target="_blank" class="icon" data-tooltip="TypeScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" width="56" height="56" alt="TypeScript"/></a>
-        <a href="https://fr.wikipedia.org/wiki/Kotlin_(langage)" target="_blank" class="icon" data-tooltip="Kotlin"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" width="56" height="56" alt="Kotlin"/></a>
-        <a href="https://fr.wikipedia.org/wiki/Bourne-Again_shell" target="_blank" class="icon icon-light-bg" data-tooltip="Bash"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg" width="56" height="56" alt="Bash"/></a>
-        <a href="https://fr.wikipedia.org/wiki/PowerShell" target="_blank" class="icon" data-tooltip="PowerShell"><i class="fas fa-terminal" style="font-size: 3.5rem; color: #012456;"></i></a>
-        <a href="https://fr.wikipedia.org/wiki/OCaml" target="_blank" class="icon" data-tooltip="OCaml"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ocaml/ocaml-original.svg" width="56" height="56" alt="OCaml"/></a>
-        <a href="https://fr.wikipedia.org/wiki/C_(langage)" target="_blank" class="icon" data-tooltip="C"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/C_Programming_Language.svg/1280px-C_Programming_Language.svg.png" width="56" height="56" alt="C"/></a>
-        <a href="https://fr.wikipedia.org/wiki/C%2B%2B" target="_blank" class="icon" data-tooltip="C++"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/ISO_C%2B%2B_Logo.svg/330px-ISO_C%2B%2B_Logo.svg.png" width="56" height="56" alt="C++"/></a>
-        <a href="https://info.generixgroup.com/en-trade-xpress.html" target="_blank" class="icon" data-tooltip="RTE"><i class="fas fa-microchip"></i></a>
-        <a href="https://fr.wikipedia.org/wiki/HTML5" target="_blank" class="icon" data-tooltip="HTML5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="56" height="56" alt="HTML5"/></a>
-        <a href="https://fr.wikipedia.org/wiki/Feuilles_de_style_en_cascade" target="_blank" class="icon" data-tooltip="CSS3"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="56" height="56" alt="CSS3"/></a>
-      </div>
-    </div>
-
-    <!-- 2. Frameworks & Bibliothèques -->
-    <div class="exp-category reveal-on-scroll" style="margin-bottom:20px;">
-      <h3 data-fr="Frameworks & Bibliothèques" data-en="Frameworks & Libraries" style="font-size:1.35rem;font-weight:700;color:var(--fg);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Frameworks & Bibliothèques</h3>
-      <div class="icons-grid">
-        <a href="https://fr.wikipedia.org/wiki/Angular" target="_blank" class="icon" data-tooltip="Angular"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" width="56" height="56" alt="Angular"/></a>
-        <a href="https://fr.wikipedia.org/wiki/React" target="_blank" class="icon" data-tooltip="React"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" width="56" height="56" alt="React"/></a>
-        <a href="https://fr.wikipedia.org/wiki/Node.js" target="_blank" class="icon" data-tooltip="Node.js"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" width="56" height="56" alt="Node.js"/></a>
-        <a href="https://fr.wikipedia.org/wiki/Ionic_(framework)" target="_blank" class="icon" data-tooltip="Ionic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ionic/ionic-original.svg" width="56" height="56" alt="Ionic"/></a>
-        <a href="https://fr.wikipedia.org/wiki/WordPress" target="_blank" class="icon icon-light-bg" data-tooltip="WordPress"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg" width="56" height="56" alt="WordPress"/></a>
-        <a href="https://fr.wikipedia.org/wiki/Leaflet_(biblioth%C3%A8que)" target="_blank" class="icon" data-tooltip="Leaflet"><i class="fas fa-map-marked-alt" style="font-size: 3.5rem; color: #199900;"></i></a>
-        <a href="https://fr.wikipedia.org/wiki/OSMDroid" target="_blank" class="icon" data-tooltip="OSMDroid"><i class="fas fa-map" style="font-size: 3.5rem; color: #7EBC49;"></i></a>
-        <a href="https://fr.wikipedia.org/wiki/Jupyter" target="_blank" class="icon" data-tooltip="Jupyter"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" width="56" height="56" alt="Jupyter"/></a>
-      </div>
-    </div>
-
-    <!-- 3. Bases de Données & DevOps -->
-    <div class="exp-category reveal-on-scroll" style="margin-bottom:20px;">
-      <h3 data-fr="Bases de Données & DevOps" data-en="Databases & DevOps" style="font-size:1.35rem;font-weight:700;color:var(--fg);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Bases de Données & DevOps</h3>
-      <div class="icons-grid">
-        <a href="https://fr.wikipedia.org/wiki/SQL" target="_blank" class="icon" data-tooltip="SQL"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="56" height="56" alt="SQL"/></a>
-        <a href="https://fr.wikipedia.org/wiki/PostgreSQL" target="_blank" class="icon" data-tooltip="PostgreSQL"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="56" height="56" alt="PostgreSQL"/></a>
-        <a href="https://fr.wikipedia.org/wiki/MongoDB" target="_blank" class="icon" data-tooltip="MongoDB"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" width="56" height="56" alt="MongoDB"/></a>
-        <a href="https://fr.wikipedia.org/wiki/SQLite" target="_blank" class="icon" data-tooltip="SQLite"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" width="56" height="56" alt="SQLite"/></a>
-        <a href="https://fr.wikipedia.org/wiki/MariaDB" target="_blank" class="icon" data-tooltip="MariaDB"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mariadb/mariadb-original.svg" width="56" height="56" alt="MariaDB"/></a>
-        <a href="https://fr.wikipedia.org/wiki/Git" target="_blank" class="icon" data-tooltip="Git"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="56" height="56" alt="Git"/></a>
-        <a href="https://fr.wikipedia.org/wiki/GitHub" target="_blank" class="icon icon-light-bg" data-tooltip="GitHub"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" width="56" height="56" alt="GitHub"/></a>
-        <a href="https://fr.wikipedia.org/wiki/Docker_(logiciel)" target="_blank" class="icon" data-tooltip="Docker"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" width="56" height="56" alt="Docker"/></a>
-        <a href="https://fr.wikipedia.org/wiki/Linux" target="_blank" class="icon" data-tooltip="Linux"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="56" height="56" alt="Linux"/></a>
-        <a href="https://fr.wikipedia.org/wiki/Visual_Studio_Code" target="_blank" class="icon" data-tooltip="VS Code"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" width="56" height="56" alt="VS Code"/></a>
-        <a href="https://fr.wikipedia.org/wiki/IntelliJ_IDEA" target="_blank" class="icon" data-tooltip="IntelliJ IDEA"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/intellij/intellij-original.svg" width="56" height="56" alt="IntelliJ IDEA"/></a>
-        <a href="https://fr.wikipedia.org/wiki/PyCharm" target="_blank" class="icon" data-tooltip="PyCharm"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pycharm/pycharm-original.svg" width="56" height="56" alt="PyCharm"/></a>
-        <a href="https://fr.wikipedia.org/wiki/Eclipse_(IDE)" target="_blank" class="icon" data-tooltip="Eclipse"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/eclipse/eclipse-original.svg" width="56" height="56" alt="Eclipse"/></a>
-        <a href="https://fr.wikipedia.org/wiki/Xcode" target="_blank" class="icon" data-tooltip="Xcode"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/xcode/xcode-original.svg" width="56" height="56" alt="Xcode"/></a>
-        <a href="https://fr.wikipedia.org/wiki/Android_Studio" target="_blank" class="icon" data-tooltip="Android Studio"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg" width="56" height="56" alt="Android Studio"/></a>
-        <a href="https://fr.wikipedia.org/wiki/Android_(syst%C3%A8me_d%27exploitation)" target="_blank" class="icon" data-tooltip="Android"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" width="56" height="56" alt="Android"/></a>
-        <a href="https://fr.wikipedia.org/wiki/IOS" target="_blank" class="icon" data-tooltip="iOS"><i class="fab fa-apple" style="font-size: 3.5rem;"></i></a>
-        <a href="https://fr.wikipedia.org/wiki/Microsoft_Windows" target="_blank" class="icon" data-tooltip="Windows"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg" width="56" height="56" alt="Windows"/></a>
-      </div>
-    </div>
-
-    <!-- 4. Intelligence Artificielle -->
-    <div class="exp-category reveal-on-scroll" style="margin-bottom:20px;">
-      <h3 data-fr="Intelligence Artificielle" data-en="Artificial Intelligence" style="font-size:1.35rem;font-weight:700;color:var(--fg);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Intelligence Artificielle</h3>
-      <div class="icons-grid">
-        <a href="https://fr.wikipedia.org/wiki/Deep_learning" target="_blank" class="icon" data-tooltip="DeepLearning4J"><i class="fas fa-brain" style="font-size: 3.5rem; color: #FF6F00;"></i></a>
-        <a href="https://fr.wikipedia.org/wiki/Mistral_AI" target="_blank" class="icon" data-tooltip="Mistral AI"><i class="fas fa-robot" style="font-size: 3.5rem; color: #FF7000;"></i></a>
-        <a href="https://fr.wikipedia.org/wiki/OpenAI" target="_blank" class="icon" data-tooltip="OpenAI / ChatGPT"><i class="fas fa-microchip" style="font-size: 3.5rem; color: #00A67E;"></i></a>
-        <a href="https://fr.wikipedia.org/wiki/GitHub_Copilot" target="_blank" class="icon" data-tooltip="GitHub Copilot"><i class="fas fa-code" style="font-size: 3.5rem; color: #00D4FF;"></i></a>
-        <a href="https://fr.wikipedia.org/wiki/Gemini_(IA)" target="_blank" class="icon" data-tooltip="Gemini"><i class="fas fa-gem" style="font-size: 3.5rem; color: #4285F4;"></i></a>
-        <a href="https://fr.wikipedia.org/wiki/Claude_(IA)" target="_blank" class="icon" data-tooltip="Claude AI"><i class="fas fa-robot" style="font-size: 3.5rem; color: #FFD700;"></i></a>
-      </div>
-    </div>
-
-    <!-- 5. Concepts -->
-    <div class="exp-category reveal-on-scroll" style="margin-bottom:20px;">
-      <h3 data-fr="Concepts" data-en="Concepts" style="font-size:1.35rem;font-weight:700;color:var(--fg);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Concepts</h3>
-      <div class="icons-grid">
-        <a href="https://fr.wikipedia.org/wiki/Representational_State_Transfer" target="_blank" class="icon" data-tooltip="REST API"><i class="fas fa-plug" style="font-size: 3.5rem; color: #00A67E;"></i></a>
-        <a href="https://fr.wikipedia.org/wiki/OAuth" target="_blank" class="icon" data-tooltip="OAuth"><i class="fas fa-key" style="font-size: 3.5rem; color: #4285F4;"></i></a>
-        <a href="https://fr.wikipedia.org/wiki/JSON_Web_Token" target="_blank" class="icon" data-tooltip="JWT"><i class="fas fa-id-badge" style="font-size: 3.5rem; color: #10A37F;"></i></a>
-        <a href="https://fr.wikipedia.org/wiki/Progressive_web_app" target="_blank" class="icon" data-tooltip="PWA"><i class="fas fa-mobile-alt" style="font-size: 3.5rem; color: #FF7000;"></i></a>
-        <a href="https://fr.wikipedia.org/wiki/Patron_de_conception" target="_blank" class="icon" data-tooltip="Design Patterns"><i class="fas fa-project-diagram" style="font-size: 3.5rem; color: #00D4FF;"></i></a>
-      </div>
-    </div>
-
-  </section>
-  </main>
-
-
-  <!-- Pied de page fixe -->
-  <footer>
-    <div class="footer-left">
-      Hugo Magret – 2025 All rights reserved
-    </div>
-    <nav class="footer-center circle-menu">
-        <a href="html/projets.html" class="nav-item"><i class="fas fa-folder-open"></i></a>
-        <a href="html/cv.html" class="nav-item"><i class="fas fa-file-alt"></i></a>
-        <a href="index.html" class="nav-item"><i class="fas fa-home"></i></a>
-        <a href="html/about.html" class="nav-item"><i class="fas fa-user"></i></a>
-        <a href="html/contact.html" class="nav-item"><i class="fas fa-envelope"></i></a>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="index.html">Hugo <i>Magret</i></a>
+    <nav class="menu" aria-label="Principale"><a href="html/projets.html" data-fr="Projets" data-en="Projects">Projets</a><a href="html/cv.html" data-fr="CV" data-en="Resume">CV</a><a href="html/about.html" data-fr="À propos" data-en="About">À propos</a><a href="html/contact.html" data-fr="Contact" data-en="Contact">Contact</a>
+      <span class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button></span>
     </nav>
-
-
-    <div class="footer-right social">
-      <a href="https://www.linkedin.com/in/hugo-magret-384429269" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
-      <a href="https://github.com/HugoMagret" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
-      <a href="https://www.chess.com/member/hugo0304" target="_blank" rel="noopener"><i class="fas fa-chess"></i></a>
-    </div>
-  </footer>
-
-  <!-- Script principal -->
+  </div></header>
+  <main><div class="wrap">
+    <section class="rise">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Hugo <em>Magret</em></h1>
+      <p class="lead" data-fr="Coder le futur, une ligne à la fois." data-en="Coding the future, one line at a time.">Coder le futur, une ligne à la fois.</p>
+      <div class="btns"><a class="btn primary" href="html/projets.html" data-fr="Voir mes projets" data-en="See my projects">Voir mes projets</a><a class="btn ghost" href="html/contact.html" data-fr="Me contacter" data-en="Get in touch">Me contacter</a></div>
+    </section>
+    <div class="term rise" aria-hidden="true"><div class="term-bar"><i></i><i></i><i></i></div><div class="term-body" id="console"></div></div>
+    <section class="block">
+      <header><h2 data-fr="Compétences Techniques" data-en="Technical Skills">Compétences Techniques</h2><p data-fr="Touchez un nom pour en savoir plus." data-en="Tap a name to learn more.">Touchez un nom pour en savoir plus.</p></header>
+      <div class="skills"><div class="skill-row"><h3 data-fr="Langages &amp; Web" data-en="Languages &amp; Web">Langages &amp; Web</h3><div class="tags"><a href="https://fr.wikipedia.org/wiki/Java_(langage)" target="_blank" rel="noopener">Java</a><a href="https://fr.wikipedia.org/wiki/JavaScript" target="_blank" rel="noopener">JavaScript</a><a href="https://fr.wikipedia.org/wiki/TypeScript" target="_blank" rel="noopener">TypeScript</a><a href="https://fr.wikipedia.org/wiki/Kotlin_(langage)" target="_blank" rel="noopener">Kotlin</a><a href="https://fr.wikipedia.org/wiki/Bourne-Again_shell" target="_blank" rel="noopener">Bash</a><a href="https://fr.wikipedia.org/wiki/PowerShell" target="_blank" rel="noopener">PowerShell</a><a href="https://fr.wikipedia.org/wiki/OCaml" target="_blank" rel="noopener">OCaml</a><a href="https://fr.wikipedia.org/wiki/C_(langage)" target="_blank" rel="noopener">C</a><a href="https://fr.wikipedia.org/wiki/C%2B%2B" target="_blank" rel="noopener">C++</a><a href="https://info.generixgroup.com/en-trade-xpress.html" target="_blank" rel="noopener">RTE</a><a href="https://fr.wikipedia.org/wiki/HTML5" target="_blank" rel="noopener">HTML5</a><a href="https://fr.wikipedia.org/wiki/Feuilles_de_style_en_cascade" target="_blank" rel="noopener">CSS3</a></div></div><div class="skill-row"><h3 data-fr="Frameworks &amp; Bibliothèques" data-en="Frameworks &amp; Libraries">Frameworks &amp; Bibliothèques</h3><div class="tags"><a href="https://fr.wikipedia.org/wiki/Angular" target="_blank" rel="noopener">Angular</a><a href="https://fr.wikipedia.org/wiki/React" target="_blank" rel="noopener">React</a><a href="https://fr.wikipedia.org/wiki/Node.js" target="_blank" rel="noopener">Node.js</a><a href="https://fr.wikipedia.org/wiki/Ionic_(framework)" target="_blank" rel="noopener">Ionic</a><a href="https://fr.wikipedia.org/wiki/WordPress" target="_blank" rel="noopener">WordPress</a><a href="https://fr.wikipedia.org/wiki/Leaflet_(biblioth%C3%A8que)" target="_blank" rel="noopener">Leaflet</a><a href="https://fr.wikipedia.org/wiki/OSMDroid" target="_blank" rel="noopener">OSMDroid</a><a href="https://fr.wikipedia.org/wiki/Jupyter" target="_blank" rel="noopener">Jupyter</a></div></div><div class="skill-row"><h3 data-fr="Bases de Données &amp; DevOps" data-en="Databases &amp; DevOps">Bases de Données &amp; DevOps</h3><div class="tags"><a href="https://fr.wikipedia.org/wiki/SQL" target="_blank" rel="noopener">SQL</a><a href="https://fr.wikipedia.org/wiki/PostgreSQL" target="_blank" rel="noopener">PostgreSQL</a><a href="https://fr.wikipedia.org/wiki/MongoDB" target="_blank" rel="noopener">MongoDB</a><a href="https://fr.wikipedia.org/wiki/SQLite" target="_blank" rel="noopener">SQLite</a><a href="https://fr.wikipedia.org/wiki/MariaDB" target="_blank" rel="noopener">MariaDB</a><a href="https://fr.wikipedia.org/wiki/Git" target="_blank" rel="noopener">Git</a><a href="https://fr.wikipedia.org/wiki/GitHub" target="_blank" rel="noopener">GitHub</a><a href="https://fr.wikipedia.org/wiki/Docker_(logiciel)" target="_blank" rel="noopener">Docker</a><a href="https://fr.wikipedia.org/wiki/Linux" target="_blank" rel="noopener">Linux</a><a href="https://fr.wikipedia.org/wiki/Visual_Studio_Code" target="_blank" rel="noopener">VS Code</a><a href="https://fr.wikipedia.org/wiki/IntelliJ_IDEA" target="_blank" rel="noopener">IntelliJ IDEA</a><a href="https://fr.wikipedia.org/wiki/PyCharm" target="_blank" rel="noopener">PyCharm</a><a href="https://fr.wikipedia.org/wiki/Eclipse_(IDE)" target="_blank" rel="noopener">Eclipse</a><a href="https://fr.wikipedia.org/wiki/Xcode" target="_blank" rel="noopener">Xcode</a><a href="https://fr.wikipedia.org/wiki/Android_Studio" target="_blank" rel="noopener">Android Studio</a><a href="https://fr.wikipedia.org/wiki/Android_(syst%C3%A8me_d%27exploitation)" target="_blank" rel="noopener">Android</a><a href="https://fr.wikipedia.org/wiki/IOS" target="_blank" rel="noopener">iOS</a><a href="https://fr.wikipedia.org/wiki/Microsoft_Windows" target="_blank" rel="noopener">Windows</a></div></div><div class="skill-row"><h3 data-fr="Intelligence Artificielle" data-en="Artificial Intelligence">Intelligence Artificielle</h3><div class="tags"><a href="https://fr.wikipedia.org/wiki/Deep_learning" target="_blank" rel="noopener">DeepLearning4J</a><a href="https://fr.wikipedia.org/wiki/Mistral_AI" target="_blank" rel="noopener">Mistral AI</a><a href="https://fr.wikipedia.org/wiki/OpenAI" target="_blank" rel="noopener">OpenAI / ChatGPT</a><a href="https://fr.wikipedia.org/wiki/GitHub_Copilot" target="_blank" rel="noopener">GitHub Copilot</a><a href="https://fr.wikipedia.org/wiki/Gemini_(IA)" target="_blank" rel="noopener">Gemini</a><a href="https://fr.wikipedia.org/wiki/Claude_(IA)" target="_blank" rel="noopener">Claude AI</a></div></div><div class="skill-row"><h3 data-fr="Concepts" data-en="Concepts">Concepts</h3><div class="tags"><a href="https://fr.wikipedia.org/wiki/Representational_State_Transfer" target="_blank" rel="noopener">REST API</a><a href="https://fr.wikipedia.org/wiki/OAuth" target="_blank" rel="noopener">OAuth</a><a href="https://fr.wikipedia.org/wiki/JSON_Web_Token" target="_blank" rel="noopener">JWT</a><a href="https://fr.wikipedia.org/wiki/Progressive_web_app" target="_blank" rel="noopener">PWA</a><a href="https://fr.wikipedia.org/wiki/Patron_de_conception" target="_blank" rel="noopener">Design Patterns</a></div></div></div>
+    </section>
+  </div></main>
+  <footer class="foot"><div class="wrap">
+    <p data-fr="Hugo Magret – 2025 Tous droits réservés" data-en="Hugo Magret – 2025 All rights reserved">Hugo Magret – 2025 Tous droits réservés</p>
+    <p><a href="https://www.linkedin.com/in/hugo-magret-384429269" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/HugoMagret" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.chess.com/member/hugo0304" target="_blank" rel="noopener">Chess.com</a> · <a href="https://alumrof.fr" target="_blank" rel="noopener">alumrof.fr</a></p>
+  </div></footer>
   <script src="js/script.js"></script>
-
-  <!-- Enregistrer Service Worker pour fonctionnement offline -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/service-worker.js').then(() => {
-        console.log('Service Worker enregistré ✓');
-      }).catch((err) => {
-        console.warn('Erreur Service Worker :', err);
-      });
-    }
-  </script>
 </body>
 </html>

@@ -2,71 +2,33 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="robots" content="noindex, follow">
-  <title>Hugo Magret – Portfolio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Feuilles de style -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-fr="À propos – Hugo Magret" data-en="About – Hugo Magret">À propos – Hugo Magret</title>
+  <meta name="description" content="Portfolio de Hugo Magret : développeur, architectures logicielles, mobile hybride et API REST.">
+  <meta name="theme-color" content="#f3eee4">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/style.css">
-  <!-- Font Awesome (icônes) -->
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-
-  <!-- Fond animé (canvas) -->
-  <canvas id="bg"></canvas>
-
-  <!-- Sélecteur de langue FR/EN -->
-  <div id="lang-switch">
-    <button id="btn-fr" class="lang-btn active" title="Français">
-      <img src="https://images.emojiterra.com/google/noto-emoji/unicode-16.0/color/svg/1f1eb-1f1f7.svg" alt="FR" width="40" height="40">
-    </button>
-    <button id="btn-en" class="lang-btn" title="English">
-      <img src="https://emojigraph.org/media/google/flag-united-kingdom_1f1ec-1f1e7.png" alt="EN" width="40" height="40">
-    </button>
-  </div>
-
-  <!-- Header principal -->
-  <header class="hero">
-    <h1 class="hero-name">Hugo Magret</h1>
-    <p class="hero-tagline">Coder le futur, une ligne à la fois.</p>
-  </header>
-
-  <!-- Section À propos -->
-  <main class="about-section">
-    <div class="about-intro">
-      <h2>À Propos de Moi</h2>
-      <p>
-        Développeur junior spécialisé dans la conception d'architectures logicielles, le développement mobile hybride et l'intégration d'API REST. Le socle technique exploité repose sur C++, Java, Kotlin et TypeScript.
-      </p>
-      <p>
-        Les compétences incluent la modélisation de bases de données relationnelles, la sécurisation des échanges par protocoles cryptographiques (JWT) et le développement de solutions middleware (RTE en sur-couche de C). L'administration en continu d'une infrastructure serveur domestique consolide la maîtrise des réseaux et le déploiement opérationnel.
-      </p>
-    </div>
-
-  </main>
-
-  <!-- Footer fixe -->
-  <footer>
-    <div class="footer-left">
-      Hugo Magret – 2025 All rights reserved
-    </div>
-    <nav class="footer-center circle-menu">
-        <a href="projets.html" class="nav-item"><i class="fas fa-folder-open"></i></a>
-        <a href="cv.html" class="nav-item"><i class="fas fa-file-alt"></i></a>
-        <a href="../index.html" class="nav-item"><i class="fas fa-home"></i></a>
-        <a href="about.html" class="nav-item"><i class="fas fa-user"></i></a>
-        <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i></a>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="../index.html">Hugo <i>Magret</i></a>
+    <nav class="menu" aria-label="Principale"><a href="../html/projets.html" data-fr="Projets" data-en="Projects">Projets</a><a href="../html/cv.html" data-fr="CV" data-en="Resume">CV</a><a href="../html/about.html" aria-current="page" data-fr="À propos" data-en="About">À propos</a><a href="../html/contact.html" data-fr="Contact" data-en="Contact">Contact</a>
+      <span class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button></span>
     </nav>
-
-    <div class="footer-right social">
-      <a href="https://www.linkedin.com/in/hugo-magret-384429269" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
-      <a href="https://github.com/HugoMagret" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
-      <a href="https://www.chess.com/member/hugo_m03" target="_blank" rel="noopener"><i class="fas fa-chess"></i></a>
+  </div></header>
+  <main><div class="wrap">
+    <p class="eyebrow" data-fr="À propos" data-en="About">À propos</p>
+    <h1 style="font-size:clamp(2.6rem,9vw,5rem)" data-fr="À Propos de Moi" data-en="About Me">À Propos de Moi</h1>
+    <div class="prose">
+      <p data-fr="Développeur junior spécialisé dans la conception d'architectures logicielles, le développement mobile hybride et l'intégration d'API REST. Le socle technique exploité repose sur C++, Java, Kotlin et TypeScript." data-en="Junior developer specialized in software architecture design, hybrid mobile development, and REST API integration. My technical stack is centered on C++, Java, Kotlin, and TypeScript.">Développeur junior spécialisé dans la conception d'architectures logicielles, le développement mobile hybride et l'intégration d'API REST. Le socle technique exploité repose sur C++, Java, Kotlin et TypeScript.</p>
+      <p data-fr="Les compétences incluent la modélisation de bases de données relationnelles, la sécurisation des échanges par protocoles cryptographiques (JWT) et le développement de solutions middleware (RTE en sur-couche de C). L'administration en continu d'une infrastructure serveur domestique consolide la maîtrise des réseaux et le déploiement opérationnel." data-en="My skills include relational database modeling, securing communications with cryptographic protocols (JWT), and building middleware solutions (RTE as a C overlay). Continuous administration of a home server infrastructure strengthens my networking and operational deployment expertise.">Les compétences incluent la modélisation de bases de données relationnelles, la sécurisation des échanges par protocoles cryptographiques (JWT) et le développement de solutions middleware (RTE en sur-couche de C). L'administration en continu d'une infrastructure serveur domestique consolide la maîtrise des réseaux et le déploiement opérationnel.</p>
+      <p><a class="btn ghost" href="https://www.chess.com/member/hugo0304" target="_blank" rel="noopener" data-fr="Détente : une partie d'échecs ? ♟" data-en="Relax: a game of chess? ♟">Détente : une partie d'échecs ? ♟</a></p>
     </div>
-  </footer>
-
-  <!-- Script principal -->
+  </div></main>
+  <footer class="foot"><div class="wrap">
+    <p data-fr="Hugo Magret – 2025 Tous droits réservés" data-en="Hugo Magret – 2025 All rights reserved">Hugo Magret – 2025 Tous droits réservés</p>
+    <p><a href="https://www.linkedin.com/in/hugo-magret-384429269" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/HugoMagret" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.chess.com/member/hugo0304" target="_blank" rel="noopener">Chess.com</a> · <a href="https://alumrof.fr" target="_blank" rel="noopener">alumrof.fr</a></p>
+  </div></footer>
   <script src="../js/script.js"></script>
 </body>
 </html>
