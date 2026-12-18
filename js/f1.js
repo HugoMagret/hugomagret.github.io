@@ -73,11 +73,14 @@
     const card = el('div', 'f1x-card f1x-right');
     const tabs = el('div', 'f1x-tabs'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Classement');
     const list = el('ol', 'f1x-list');
+    const more = el('button', 'f1x-more'); more.type = 'button';
+    let all = false;
     const title = el('p', 'muted f1x-title', (d.next ? 'Classement après ' + d.round + ' courses' : 'Classement final ' + d.season));
     const draw = (mode) => {
       tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === mode)));
-      const rows = mode === 'd' ? d.drivers : d.constructors;
-      const top = (rows[0] && rows[0].pts) || 1;
+      const full = mode === 'd' ? d.drivers : d.constructors, rows = !all && full.length > 10 ? full.slice(0, 10) : full;
+      more.hidden = full.length <= 10; more.textContent = all ? 'Réduire' : 'Voir les ' + (full.length - 10) + ' autres'; more.dataset.m = mode;
+      const top = (full[0] && full[0].pts) || 1;
       list.replaceChildren(...rows.map((p) => {
         const li = el('li', 'f1x-row'); li.style.setProperty('--w', Math.max(5, Math.round(p.pts / top * 100)) + '%'); li.style.setProperty('--tc', color(mode === 'd' ? p.teamId : p.id));
         const info = el('div', 'f1x-info');
@@ -87,7 +90,9 @@
       }));
     };
     [['d', 'Pilotes'], ['c', 'Écuries']].forEach(([m, l]) => { const b = el('button', null, l); b.type = 'button'; b.dataset.m = m; b.addEventListener('click', () => draw(m)); tabs.append(b); });
-    card.append(tabs, title, list); draw('d');
+    more.addEventListener('click', () => { all = !all; draw(more.dataset.m); });
+    tabs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { all = false; }));
+    card.append(tabs, title, list, more); draw('d');
     return card;
   }
 

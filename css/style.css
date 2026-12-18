@@ -117,3 +117,7 @@ a.card:hover { background: var(--paper); } .card .num { font: italic 500 1rem va
 
 .f1x-logo { background: #fff; border-color: color-mix(in srgb, var(--tc) 60%, transparent); } .f1x-logo img { object-fit: contain; padding: 5px; }
 .f1x-logo.mono { background: var(--tc); color: #fff; font-weight: 800; font-size: .8rem; }
+
+.f1x-logo { width: 62px; height: 40px; border-radius: 12px; flex: none; } .f1x-logo img { width: 100%; height: 100%; object-fit: contain; padding: 4px 6px; }
+.f1x-logo.mono { font-size: .82rem; }
+.f1x-more { justify-self: center; margin: 10px auto 0; display: block; padding: 8px 18px; border: 1.5px solid var(--line); border-radius: 99px; background: transparent; color: inherit; font: 600 .88rem var(--sans, inherit); cursor: pointer; } .f1x-more:hover { border-color: currentColor; } .f1x-more[hidden] { display: none; }
