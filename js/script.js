@@ -26,7 +26,7 @@
 
   function apply() {
     document.documentElement.lang = lang;
-    document.querySelectorAll('[data-fr]').forEach((n) => { n.textContent = n.dataset[lang] || n.dataset.fr; });
+    document.querySelectorAll('[data-fr]').forEach((n) => { n.textContent = (n.dataset[lang] || n.dataset.fr).replace('{year}', new Date().getFullYear()); });
     document.querySelectorAll('[data-ph-fr]').forEach((n) => { n.placeholder = n.dataset[lang === 'en' ? 'phEn' : 'phFr']; });
     document.querySelectorAll('[data-href-fr]').forEach((n) => { const v = n.dataset[lang === 'en' ? 'hrefEn' : 'hrefFr']; if (n.tagName === 'IFRAME') n.src = v; else n.setAttribute('href', v); });
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
