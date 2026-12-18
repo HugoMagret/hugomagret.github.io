@@ -35,7 +35,7 @@ section.block { margin-top: 72px; }
 .block > header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; padding-bottom: 14px; border-bottom: 1.5px solid var(--ink); margin-bottom: 8px; }
 .block > header p { color: var(--muted); }
 
-.term { margin-top: 44px; border-radius: 14px; background: var(--ink); color: #e8e1d2; font: .92rem/1.55 var(--mono); overflow: hidden; box-shadow: 0 18px 40px -24px rgba(29, 27, 23, .6); }
+.term { margin-top: 44px; border-radius: 14px; background: #1d1b17; color: #e8e1d2; font: .92rem/1.55 var(--mono); overflow: hidden; box-shadow: 0 18px 40px -24px rgba(29, 27, 23, .6); }
 .term-bar { display: flex; gap: 6px; padding: 10px 14px; background: rgba(255, 255, 255, .06); } .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .22); }
 .term-body { padding: 14px 18px; min-height: 230px; } .term-body div { white-space: pre-wrap; } .term-body .p { color: #e59a73; } .term-body .ok { color: #9fcf9a; } .term-body .in { color: #8fb4c9; }
 
@@ -70,3 +70,26 @@ a.card:hover { background: var(--paper); } .card .num { font: italic 500 1rem va
 .form input, .form textarea { font: inherit; padding: 13px 15px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); transition: border-color .2s; } .form input:focus, .form textarea:focus { outline: none; border-color: var(--accent); } .form textarea { min-height: 150px; resize: vertical; }
 .form .hp { position: absolute; left: -9999px; } .form button { justify-self: start; cursor: pointer; font: inherit; font-weight: 650; }
 .notice { margin-top: 18px; padding: 14px 18px; border-radius: 12px; background: color-mix(in srgb, var(--green) 14%, var(--paper)); border: 1px solid var(--green); max-width: 620px; }
+
+/* Mode sombre (automatique) */
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161714; --paper: #1e201c; --ink: #efeadd; --muted: #a8a898; --line: rgba(255, 255, 255, .14); --accent: #e08a62; --green: #8fc19f; color-scheme: dark; }
+  .term { background: #0d0e0c; box-shadow: 0 0 0 1px var(--line); }
+  .btn.primary { color: #161714; }
+  .cv-frame { color-scheme: light; }
+}
+:root { color-scheme: light dark; }
+.avail { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); font-weight: 600; font-size: .95rem; }
+.avail .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 25%, transparent); }
+.h1s { font-size: clamp(2.6rem, 9vw, 5rem); }
+.like { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 22px; align-items: start; }
+.like-text { display: grid; gap: 16px; font-size: 1.08rem; } .like-text p { max-width: 52ch; }
+.like-card { padding: 22px; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); display: grid; gap: 14px; }
+.like-card h3 { font: 700 1.4rem/1.15 var(--serif); } .muted { color: var(--muted); }
+.cds { display: flex; gap: 10px; margin-top: 8px; } .cd { display: grid; place-items: center; min-width: 70px; padding: 10px; border-radius: 16px; background: var(--bg); } .cd b { font: 700 1.7rem/1 var(--serif); } .cd span { font-size: .8rem; color: var(--muted); }
+.f1-board { list-style: none; display: grid; gap: 8px; }
+.drv { position: relative; display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; overflow: hidden; isolation: isolate; }
+.drv::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: color-mix(in srgb, #d8231f 14%, transparent); z-index: -1; }
+.pos { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--bg); font-weight: 700; font-size: .85rem; }
+.drv-info { display: grid; line-height: 1.2; min-width: 0; } .drv-info .muted { font-size: .82rem; } .pts { font-weight: 650; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .like { grid-template-columns: 1fr; } }
