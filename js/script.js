@@ -1,3 +1,17 @@
+/* Thème clair / sombre : suit le système par défaut, le bouton force l'un ou l'autre (mémorisé). */
+(() => {
+  const root = document.documentElement, KEY = 'portfolioTheme';
+  const get = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const set = (v) => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch { /* navigation privée */ } };
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  const cur = () => root.dataset.theme || (mq.matches ? 'dark' : 'light');
+  if (get()) root.dataset.theme = get();
+  const menu = document.querySelector('.menu'); if (!menu) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'theme-btn';
+  const draw = () => { const d = cur() === 'dark'; b.textContent = d ? '☀' : '☾'; b.setAttribute('aria-label', d ? 'Passer en mode clair' : 'Passer en mode sombre'); b.title = b.getAttribute('aria-label'); };
+  b.addEventListener('click', () => { const n = cur() === 'dark' ? 'light' : 'dark'; root.dataset.theme = n; set(n); draw(); });
+  mq.addEventListener('change', draw); draw(); menu.append(b);
+})();
 /* Portfolio : langue FR/EN (mémorisée), console animée, service worker. Aucun HTML injecté, que du texte. */
 (() => {
   const KEY = 'preferredLanguage';

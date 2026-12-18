@@ -72,13 +72,14 @@ a.card:hover { background: var(--paper); } .card .num { font: italic 500 1rem va
 .notice { margin-top: 18px; padding: 14px 18px; border-radius: 12px; background: color-mix(in srgb, var(--green) 14%, var(--paper)); border: 1px solid var(--green); max-width: 620px; }
 
 /* Mode sombre (automatique) */
+:root[data-theme="dark"] { --bg: #161714; --paper: #1e201c; --ink: #efeadd; --muted: #a8a898; --line: rgba(255, 255, 255, .14); --accent: #e08a62; --green: #8fc19f; color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #161714; --paper: #1e201c; --ink: #efeadd; --muted: #a8a898; --line: rgba(255, 255, 255, .14); --accent: #e08a62; --green: #8fc19f; color-scheme: dark; }
-  .term { background: #0d0e0c; box-shadow: 0 0 0 1px var(--line); }
-  .btn.primary { color: #161714; }
-  .cv-frame { color-scheme: light; }
+  :root:not([data-theme="light"]) { --bg: #161714; --paper: #1e201c; --ink: #efeadd; --muted: #a8a898; --line: rgba(255, 255, 255, .14); --accent: #e08a62; --green: #8fc19f; color-scheme: dark; }
 }
-:root { color-scheme: light dark; }
+:root[data-theme="dark"] .term { background: #0d0e0c; box-shadow: 0 0 0 1px var(--line); } :root[data-theme="dark"] .btn.primary { color: #161714; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .term { background: #0d0e0c; box-shadow: 0 0 0 1px var(--line); } :root:not([data-theme="light"]) .btn.primary { color: #161714; } }
+.cv-frame { color-scheme: light; }
+.theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1.5px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); font-size: 1rem; line-height: 1; cursor: pointer; } .theme-btn:hover { border-color: var(--ink); }
 .avail { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); font-weight: 600; font-size: .95rem; }
 .avail .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 25%, transparent); }
 .h1s { font-size: clamp(2.6rem, 9vw, 5rem); }

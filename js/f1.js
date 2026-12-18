@@ -14,7 +14,7 @@
   async function load() {
     try { const c = JSON.parse(sessionStorage.getItem('f1v3') || 'null'); if (c && Date.now() - c.t < 18e5) return c.d; } catch { /* pas de cache */ }
     const d = await getJson('/api/f1/');
-    try { sessionStorage.setItem('f1v3', JSON.stringify({ t: Date.now(), d })); } catch { /* ignoré */ }
+    if (d.constructors.every((c) => c.logo) && d.drivers.every((x) => x.photo)) { try { sessionStorage.setItem('f1v3', JSON.stringify({ t: Date.now(), d })); } catch { /* ignoré */ } }
     return d;
   }
   const reveal = () => getJson('/f1-reveal.json').catch(() => null);
@@ -78,8 +78,8 @@
     const title = el('p', 'muted f1x-title', (d.next ? 'Classement après ' + d.round + ' courses' : 'Classement final ' + d.season));
     const draw = (mode) => {
       tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === mode)));
-      const full = mode === 'd' ? d.drivers : d.constructors, rows = !all && full.length > 10 ? full.slice(0, 10) : full;
-      more.hidden = full.length <= 10; more.textContent = all ? 'Réduire' : 'Voir les ' + (full.length - 10) + ' autres'; more.dataset.m = mode;
+      const full = mode === 'd' ? d.drivers : d.constructors, rows = !all && full.length > 12 ? full.slice(0, 10) : full;
+      more.hidden = full.length <= 12; more.textContent = all ? 'Réduire' : 'Voir les ' + (full.length - 10) + ' autres'; more.dataset.m = mode;
       const top = (full[0] && full[0].pts) || 1;
       list.replaceChildren(...rows.map((p) => {
         const li = el('li', 'f1x-row'); li.style.setProperty('--w', Math.max(5, Math.round(p.pts / top * 100)) + '%'); li.style.setProperty('--tc', color(mode === 'd' ? p.teamId : p.id));
