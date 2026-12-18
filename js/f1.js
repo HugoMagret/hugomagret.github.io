@@ -1,61 +1,95 @@
 'use strict';
-/* Portfolio : classement F1. Données : API publique Jolpica (successeur d'Ergast), aucune clé. Tout est affiché en texte. */
+/* Mur F1 (alumrof.fr et portfolio). Données : /api/f1 (proxy serveur de l'API Jolpica, mis en cache). Tout est affiché en texte (aucun HTML injecté). */
 (() => {
-  const API = 'https://api.jolpi.ca/ergast/f1/';
-  const get = (p) => fetch(API + p).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const root = document.getElementById('f1-root');
+  if (!root) return;
+  const BASE = /(^|\.)alumrof\.fr$/.test(location.hostname) ? '' : 'https://alumrof.fr';
   const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
   const pad = (n) => String(n).padStart(2, '0');
+  const COLORS = { mercedes: '#27c9ae', ferrari: '#e8002d', red_bull: '#3671c6', mclaren: '#ff8000', aston_martin: '#229971', alpine: '#ff87bc', williams: '#37a6e6', rb: '#6692ff', racing_bulls: '#6692ff', haas: '#9aa0a6', audi: '#52c41a', sauber: '#52c41a', cadillac: '#8a8f98', renault: '#ffd800', alphatauri: '#4e7c99', alfa: '#a42134' };
+  const color = (id) => { if (COLORS[id]) return COLORS[id]; let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) % 360; return 'hsl(' + h + ' 55% 52%)'; };
+  const fmtDate = (iso, opt) => new Date(iso).toLocaleString('fr-FR', opt);
 
+  const getJson = async (path) => { const r = await fetch(BASE + path); if (!r.ok) throw new Error(r.status); return r.json(); };
   async function load() {
-    try { const c = JSON.parse(sessionStorage.getItem('f1v1') || 'null'); if (c && Date.now() - c.t < 36e5) return c.d; } catch { /* pas de cache */ }
-    const [st, nx] = await Promise.all([get('current/driverStandings.json').catch(() => null), get('current/next.json').catch(() => null)]);
-    if (!st && !nx) throw new Error('hors ligne');
-    const list = st && st.MRData.StandingsTable.StandingsLists[0];
-    const race = nx && nx.MRData.RaceTable.Races[0];
-    const d = {
-      season: list ? list.season : null, round: list ? Number(list.round) : null,
-      drivers: list ? list.DriverStandings.slice(0, 5).map((x) => ({ pos: x.position, name: x.Driver.givenName + ' ' + x.Driver.familyName, team: x.Constructors[0] ? x.Constructors[0].name : '', pts: Number(x.points) })) : [],
-      race: race ? { name: race.raceName, place: race.Circuit.Location.locality + ', ' + race.Circuit.Location.country, round: race.round, at: race.date + 'T' + (race.time || '12:00:00Z') } : null,
-    };
-    try { sessionStorage.setItem('f1v1', JSON.stringify({ t: Date.now(), d })); } catch { /* ignoré */ }
+    try { const c = JSON.parse(sessionStorage.getItem('f1v2') || 'null'); if (c && Date.now() - c.t < 18e5) return c.d; } catch { /* pas de cache */ }
+    const d = await getJson('/api/f1');
+    try { sessionStorage.setItem('f1v2', JSON.stringify({ t: Date.now(), d })); } catch { /* ignoré */ }
     return d;
   }
+  const reveal = () => getJson('/f1-reveal.json').catch(() => null);
+
+  function avatar(p) {
+    const box = el('span', 'f1x-av');
+    box.style.setProperty('--tc', color(p.teamId));
+    if (p.photo) { const i = el('img'); i.src = p.photo; i.alt = ''; i.loading = 'lazy'; i.referrerPolicy = 'no-referrer'; i.addEventListener('error', () => { i.remove(); box.textContent = (p.code || p.name.slice(0, 3)).toUpperCase(); }); box.append(i); }
+    else box.textContent = (p.code || p.name.slice(0, 3)).toUpperCase();
+    return box;
+  }
+  const chip = (name, id) => { const c = el('span', 'f1x-chip'); c.style.setProperty('--tc', color(id)); c.append(el('i'), document.createTextNode(name)); return c; };
 
   function countdown(at, box) {
     const draw = () => {
-      let s = Math.max(0, Math.floor((new Date(at) - Date.now()) / 1000));
-      const parts = [[Math.floor(s / 86400), 'jours'], [Math.floor(s % 86400 / 3600), 'heures'], [Math.floor(s % 3600 / 60), 'min']];
-      box.replaceChildren(...parts.map(([v, l]) => { const c = el('div', 'cd'); c.append(el('b', null, pad(v)), el('span', null, l)); return c; }));
+      const s = Math.max(0, Math.floor((new Date(at) - Date.now()) / 1000));
+      box.replaceChildren(...[[Math.floor(s / 86400), 'jours'], [Math.floor(s % 86400 / 3600), 'heures'], [Math.floor(s % 3600 / 60), 'min']].map(([v, l]) => { const c = el('div', 'cd'); c.append(el('b', null, pad(v)), el('span', null, l)); return c; }));
     };
     draw(); setInterval(draw, 30000);
   }
 
-  function render(d) {
-    const sub = document.getElementById('f1-sub'), next = document.getElementById('f1-next'), board = document.getElementById('f1-board');
-    next.replaceChildren(); board.replaceChildren();
-    if (d.race) {
-      sub.textContent = 'Prochaine course dans…';
-      const when = new Date(d.race.at).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  function left(d, rv) {
+    const card = el('div', 'f1x-card f1x-left');
+    const sub = document.getElementById('f1-sub');
+    if (d.next) {
+      if (sub) sub.textContent = 'Saison ' + d.next.at.slice(0, 4) + ' · prochaine course';
       const cd = el('div', 'cds');
-      next.append(el('h3', null, d.race.name), el('p', 'muted', d.race.place + ' · ' + when), cd);
-      countdown(d.race.at, cd);
+      card.append(el('h3', null, d.next.name), el('p', 'muted', d.next.place + ' · ' + fmtDate(d.next.at, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })), cd);
+      countdown(d.next.at, cd);
+    } else if (rv && rv.at && new Date(rv.at) > new Date()) {
+      if (sub) sub.textContent = 'Entre deux saisons';
+      const cd = el('div', 'cds');
+      card.append(el('h3', null, rv.name || 'Présentation des monoplaces'), el('p', 'muted', fmtDate(rv.at, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })), cd);
+      countdown(rv.at, cd);
     } else {
-      sub.textContent = d.season ? 'Saison ' + d.season + ' terminée' : 'En pause';
-      next.append(el('h3', null, 'Pause hivernale'), el('p', 'muted', 'Pas de course programmée pour l\'instant : le calendrier de la prochaine saison n\'est pas encore publié. Le compte à rebours apparaîtra tout seul.'));
+      if (sub) sub.textContent = 'Saison ' + d.season + ' terminée';
+      card.append(el('h3', null, 'Entre deux saisons'), el('p', 'muted', 'La date de présentation des monoplaces ' + (d.season + 1) + ' n\'est pas encore annoncée. Le compte à rebours apparaîtra dès qu\'elle le sera.'));
     }
-    if (d.drivers.length) {
-      const top = d.drivers[0].pts || 1;
-      board.setAttribute('aria-label', d.race ? 'Classement pilotes après ' + d.round + ' courses' : 'Classement final ' + d.season);
-      d.drivers.forEach((p) => {
-        const li = el('li', 'drv');
-        li.style.setProperty('--w', Math.max(6, Math.round(p.pts / top * 100)) + '%');
-        const info = el('div', 'drv-info'); info.append(el('b', null, p.name), el('span', 'muted', p.team));
-        li.append(el('span', 'pos', p.pos), info, el('span', 'pts', p.pts + ' pts'));
-        board.append(li);
-      });
+    if (d.podium && d.podium.results.length) {
+      const pod = el('div', 'f1x-podium');
+      pod.append(el('h4', null, 'Dernier podium · ' + d.podium.race));
+      const ol = el('ol');
+      d.podium.results.forEach((p) => { const li = el('li'); const t = el('span', 'f1x-pn'); t.append(el('b', null, p.name), el('small', 'muted', p.team)); li.append(el('span', 'f1x-medal', String(p.pos)), avatar(p), t); ol.append(li); });
+      pod.append(ol); card.append(pod);
     }
+    return card;
   }
-  const sec = document.getElementById('f1-board');
-  if (!sec) return;
-  load().then(render).catch(() => { document.getElementById('f1-sub').textContent = 'Indisponible pour le moment'; document.getElementById('f1-next').append(el('p', 'muted', 'Impossible de joindre le service de résultats. Réessaie dans un instant.')); });
+
+  function right(d) {
+    const card = el('div', 'f1x-card f1x-right');
+    const tabs = el('div', 'f1x-tabs'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Classement');
+    const list = el('ol', 'f1x-list');
+    const title = el('p', 'muted f1x-title', (d.next ? 'Classement après ' + d.round + ' courses' : 'Classement final ' + d.season));
+    const draw = (mode) => {
+      tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === mode)));
+      const rows = mode === 'd' ? d.drivers : d.constructors;
+      const top = (rows[0] && rows[0].pts) || 1;
+      list.replaceChildren(...rows.map((p) => {
+        const li = el('li', 'f1x-row'); li.style.setProperty('--w', Math.max(5, Math.round(p.pts / top * 100)) + '%'); li.style.setProperty('--tc', color(mode === 'd' ? p.teamId : p.id));
+        const info = el('div', 'f1x-info');
+        if (mode === 'd') { info.append(el('b', null, p.name), chip(p.team, p.teamId)); li.append(el('span', 'pos', String(p.pos)), avatar(p), info, el('span', 'pts', p.pts + ' pts')); }
+        else { info.append(chip(p.name, p.id)); li.append(el('span', 'pos', String(p.pos)), el('span', 'f1x-av f1x-logo'), info, el('span', 'pts', p.pts + ' pts')); }
+        return li;
+      }));
+    };
+    [['d', 'Pilotes'], ['c', 'Écuries']].forEach(([m, l]) => { const b = el('button', null, l); b.type = 'button'; b.dataset.m = m; b.addEventListener('click', () => draw(m)); tabs.append(b); });
+    card.append(tabs, title, list); draw('d');
+    return card;
+  }
+
+  Promise.all([load(), reveal()]).then(([d, rv]) => {
+    const wrap = el('div', 'f1x'); wrap.append(left(d, rv), right(d));
+    root.replaceChildren(wrap);
+  }).catch(() => {
+    const sub = document.getElementById('f1-sub'); if (sub) sub.textContent = 'Indisponible pour le moment';
+    root.replaceChildren(el('p', 'muted', 'Impossible de charger les résultats pour le moment. Réessaie dans un instant.'));
+  });
 })();
