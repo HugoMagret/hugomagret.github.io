@@ -12,9 +12,9 @@
 
   const getJson = async (path) => { const r = await fetch(BASE + path); if (!r.ok) throw new Error(r.status); return r.json(); };
   async function load() {
-    try { const c = JSON.parse(sessionStorage.getItem('f1v2') || 'null'); if (c && Date.now() - c.t < 18e5) return c.d; } catch { /* pas de cache */ }
-    const d = await getJson('/api/f1');
-    try { sessionStorage.setItem('f1v2', JSON.stringify({ t: Date.now(), d })); } catch { /* ignoré */ }
+    try { const c = JSON.parse(sessionStorage.getItem('f1v3') || 'null'); if (c && Date.now() - c.t < 18e5) return c.d; } catch { /* pas de cache */ }
+    const d = await getJson('/api/f1/');
+    try { sessionStorage.setItem('f1v3', JSON.stringify({ t: Date.now(), d })); } catch { /* ignoré */ }
     return d;
   }
   const reveal = () => getJson('/f1-reveal.json').catch(() => null);
@@ -24,6 +24,12 @@
     box.style.setProperty('--tc', color(p.teamId));
     if (p.photo) { const i = el('img'); i.src = p.photo; i.alt = ''; i.loading = 'lazy'; i.referrerPolicy = 'no-referrer'; i.addEventListener('error', () => { i.remove(); box.textContent = (p.code || p.name.slice(0, 3)).toUpperCase(); }); box.append(i); }
     else box.textContent = (p.code || p.name.slice(0, 3)).toUpperCase();
+    return box;
+  }
+  function logo(t) {
+    const box = el('span', 'f1x-av f1x-logo'); box.style.setProperty('--tc', color(t.id));
+    const mono = () => { box.classList.add('mono'); box.textContent = t.name.replace(/ F1 Team$/, '').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase(); };
+    if (t.logo) { const i = el('img'); i.src = t.logo; i.alt = ''; i.loading = 'lazy'; i.referrerPolicy = 'no-referrer'; i.addEventListener('error', () => { i.remove(); mono(); }); box.append(i); } else mono();
     return box;
   }
   const chip = (name, id) => { const c = el('span', 'f1x-chip'); c.style.setProperty('--tc', color(id)); c.append(el('i'), document.createTextNode(name)); return c; };
@@ -76,7 +82,7 @@
         const li = el('li', 'f1x-row'); li.style.setProperty('--w', Math.max(5, Math.round(p.pts / top * 100)) + '%'); li.style.setProperty('--tc', color(mode === 'd' ? p.teamId : p.id));
         const info = el('div', 'f1x-info');
         if (mode === 'd') { info.append(el('b', null, p.name), chip(p.team, p.teamId)); li.append(el('span', 'pos', String(p.pos)), avatar(p), info, el('span', 'pts', p.pts + ' pts')); }
-        else { info.append(chip(p.name, p.id)); li.append(el('span', 'pos', String(p.pos)), el('span', 'f1x-av f1x-logo'), info, el('span', 'pts', p.pts + ' pts')); }
+        else { info.append(chip(p.name, p.id)); li.append(el('span', 'pos', String(p.pos)), logo(p), info, el('span', 'pts', p.pts + ' pts')); }
         return li;
       }));
     };

@@ -114,3 +114,6 @@ a.card:hover { background: var(--paper); } .card .num { font: italic 500 1rem va
 
 
 .like-one { display: grid; gap: 22px; margin-top: 22px; } .like-text { display: grid; gap: 16px; font-size: 1.08rem; max-width: 58ch; }
+
+.f1x-logo { background: #fff; border-color: color-mix(in srgb, var(--tc) 60%, transparent); } .f1x-logo img { object-fit: contain; padding: 5px; }
+.f1x-logo.mono { background: var(--tc); color: #fff; font-weight: 800; font-size: .8rem; }
