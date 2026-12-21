@@ -1,6 +1,8 @@
 /* Portfolio Hugo Magret : papier chaud, encre, une seule couleur d'accent. */
+@font-face { font-family: "Young Serif"; src: url(../fonts/YoungSerif-Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(../fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 :root { --bg: #f3eee4; --paper: #faf7f0; --ink: #1d1b17; --muted: #6f6a5d; --line: rgba(29, 27, 23, .16); --accent: #c0653a; --green: #3f6b4f;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  --serif: "Young Serif", system-ui, "Segoe UI", sans-serif; --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; min-height: 100dvh; display: flex; flex-direction: column; }
@@ -139,3 +141,5 @@ section.block { margin-top: clamp(64px, 10vw, 112px); }
 }
 @media (max-width: 640px) { .skill-row, .gal { grid-template-columns: minmax(0, 1fr); } .intro .btn { flex: 1 1 auto; justify-content: center; } .shots { padding-right: 6%; } .shots.duo { padding: 0 4% 16% 0; } .shots.duo .tel { width: 23%; } .shots.duo .tel2 { right: 25%; } .shots .tel { width: 25%; border-width: 3px; border-radius: 12px; } }
 .h1s + .feat { margin-top: 32px; } .form input, .form textarea { font-weight: 400; }
+/* Young Serif n'a qu'une graisse : pas de faux gras */
+h1, h2, h3 { font-synthesis: none; }
