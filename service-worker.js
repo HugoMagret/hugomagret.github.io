@@ -1,5 +1,5 @@
 // Service worker : fonctionne hors ligne. Réseau d'abord (le site à jour s'affiche toujours), cache en secours.
-const CACHE_NAME = 'hugo-portfolio-v4';
+const CACHE_NAME = 'hugo-portfolio-v5';
 const ASSETS = ['/', '/index.html', '/css/style.css', '/js/script.js', '/html/about.html', '/html/contact.html', '/html/jaime.html', '/js/f1.js', '/html/cv.html', '/html/projets.html', '/images/favicon.svg'];
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS).catch(() => {})).then(() => self.skipWaiting())); });
