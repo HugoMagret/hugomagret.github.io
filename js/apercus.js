@@ -37,6 +37,7 @@ const DEMOS = {
       const m = (p) => [p[0] * C + C / 2, p[1] * C + C / 2]; x.lineCap = x.lineJoin = 'round'; x.lineWidth = C * .72; x.strokeStyle = '#ffd23e'; x.beginPath(); g.s.forEach((p, i) => (i ? x.lineTo(...m(p)) : x.moveTo(...m(p)))); x.stroke();
       const [hx, hy] = m(g.s[0]), v = D[g.d]; x.fillStyle = '#23104d'; for (const k of [-1, 1]) { x.beginPath(); x.arc(hx + v[0] * 5 - v[1] * 7 * k, hy + v[1] * 5 + v[0] * 7 * k, 3.4, 0, 7); x.fill(); }
       const [ax, ay] = m(g.a); x.fillStyle = '#ff5d73'; x.beginPath(); x.arc(ax, ay + 2, C * .34, 0, 7); x.fill(); x.fillStyle = '#7be08a'; x.beginPath(); x.ellipse(ax + 5, ay - 12, 7, 3.6, -.6, 0, 7); x.fill();
+      if (!c.getAttribute('aria-label')) return;      // sur la carte, trop étroite, pas de texte
       x.fillStyle = '#fff'; x.font = '600 22px Familjen, sans-serif'; x.fillText(`${parties} parties d'entraînement`, 18, 34); x.textAlign = 'right'; x.fillText(`record ${best}`, c.width - 18, 34); x.textAlign = 'left';
     };
   },
