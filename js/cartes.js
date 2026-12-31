@@ -6,7 +6,7 @@
   const img = (f, alt) => h('img', { src: 'images/projets/' + f, alt });
   const demo = (d, dit) => { const c = h('canvas', { role: 'img', 'aria-label': dit }); c.dataset.demo = d; vivre(c); return c; };
   const duo = (a, b, alt) => h('div', { class: 'duo' }, h('div', { class: 'ordi' }, img(a, alt)), h('div', { class: 'tel' }, img(b, alt + L(', sur téléphone', ', on a phone'))));
-  const terra = () => h('div', { class: 'terra' }, img('terra.svg', L('Écran de la chasse au trésor : une flèche guide vers une fleur', 'Treasure hunt screen: an arrow points to a flower')), h('p', null, h('b', null, L('Trouvez la fleur qui change de couleur', 'Find the flower that changes colour')), L('Tournez à droite après le bassin', 'Turn right after the pond')));
+  const terra = () => h('div', { class: 'terra' }, img('terra.webp', L('Écran de la chasse au trésor : le parc, son ballon jaune et une flèche vers les lys rouges', 'Treasure hunt screen: the park, its yellow balloon and an arrow to the red lilies')), h('img', { class: 'fleche', src: 'images/projets/fleche.svg', alt: '' }), h('p', null, h('b', null, L('Trouvez les lys rouges', 'Find the red lilies')), L('Ils poussent au bord du bassin', 'They grow by the pond')));
 
   const P = [
     { id: 'tower', signe: 'feu', nom: ['Tower Defense au poker', 'Poker tower defense'], ou: ['Projet d’équipe, licence 3, 2024', 'Team project, third year, 2024'],
@@ -33,7 +33,7 @@
       court: ['Une chasse au trésor en réalité augmentée pour le parc d’Angers.', 'An augmented-reality treasure hunt for the park in Angers.'],
       long: ['Réponse à un appel d’offres, de bout en bout : besoin reformulé, concurrents étudiés, visiteurs types, devis, planning, puis maquette. Le téléphone du visiteur suffit, le parc n’a rien à prêter.', 'An end-to-end answer to a call for tenders: needs reframed, competitors studied, personas, quote, schedule, then a mockup. Visitors only need their own phone.'],
       fait: [['Analyse du besoin et comparaison des solutions', 'Needs analysis and comparison of solutions'], ['Modélisation UML et parcours des visiteurs', 'UML modelling and visitor journeys'], ['Chiffrage, planning et maquette', 'Costing, schedule and mockup']],
-      tech: 'UML, WordPress', carte: () => img('terra.svg', ''), vue: terra, note: ['Écran redessiné d’après notre dossier.', 'Screen redrawn from our report.'] },
+      tech: 'UML, WordPress', carte: () => img('terra.webp', ''), vue: terra, note: ['Écran reconstitué d’après notre dossier.', 'Screen rebuilt from our report.'], photo: 'https://commons.wikimedia.org/wiki/File:Terra_vu_du_ciel_-_ballon_captif_Terra_Botanica.jpg' },
   ];
 
   const table = document.getElementById('table'), scene = document.getElementById('scene'), main = document.getElementById('main'), accroche = document.querySelector('.accroche');
@@ -55,7 +55,7 @@
     table.classList.toggle('ouverte', !!p); document.body.className = p ? p.signe : 'feu'; accroche.hidden = !!p; scene.hidden = !p;
     cartes.forEach((c, i) => { P[i].id === jouee ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'); });
     if (!p) { scene.replaceChildren(); return; }
-    scene.replaceChildren(h('figure', { class: 'vue v-' + p.id }, p.vue(), h('figcaption', null, t(p.note))),
+    scene.replaceChildren(h('figure', { class: 'vue v-' + p.id }, p.vue(), h('figcaption', null, t(p.note), p.photo ? h('a', { href: p.photo, target: '_blank', rel: 'noopener' }, 'Photo : Terra Botanica, CC BY-SA 4.0') : null)),
       h('div', { class: 'dit' }, h('h2', { tabindex: '-1' }, t(p.nom)), h('p', { class: 'gros' }, t(p.court)), h('p', null, t(p.long)), h('ul', null, p.fait.map((x) => h('li', null, t(x)))),
         h('p', { class: 'tech' }, p.tech + '. ' + t(p.ou) + '.'),
         h('div', { class: 'btns' }, p.lien ? h('a', { class: 'btn primary', href: p.lien[0], target: '_blank', rel: 'noopener' }, L(p.lien[1], p.lien[2])) : null, h('button', { class: 'btn', type: 'button', onclick: () => aller('') }, L('Reprendre la main', 'Back to my hand')))));
