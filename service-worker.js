@@ -1,6 +1,6 @@
 // Service worker : fonctionne hors ligne. Réseau d'abord (le site à jour s'affiche toujours), cache en secours.
-const CACHE_NAME = 'hugo-portfolio-v9';
-const ASSETS = ['/', '/index.html', '/css/style.css', '/js/script.js', '/html/about.html', '/html/contact.html', '/html/jaime.html', '/js/f1.js', '/html/cv.html', '/html/projets.html', '/images/favicon.svg'];
+const CACHE_NAME = 'hugo-portfolio-v10';
+const ASSETS = ['/', '/index.html', '/css/style.css', '/js/script.js', '/js/cartes.js', '/js/apercus.js', '/html/about.html', '/html/contact.html', '/html/jaime.html', '/js/f1.js', '/html/cv.html', '/html/projets.html', '/images/favicon.svg', '/images/jeu/motif.png', '/images/jeu/feu.png', '/images/jeu/tower.png', '/images/jeu/foyer.png', '/images/jeu/snake.png', '/images/jeu/f1.png', '/images/jeu/terra.png', '/fonts/familjen-grotesk.woff2', '/fonts/instrument-sans.woff2'];
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS).catch(() => {})).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

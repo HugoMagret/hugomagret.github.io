@@ -3,11 +3,12 @@
 Site personnel hébergé via GitHub Pages : https://hugomagret.github.io
 
 ## Contenu
-- `index.html` : accueil (console animée, compétences cliquables)
-- `html/` : projets, cv (PDF FR/EN + certifications), about, contact (formulaire Formspree)
-- `css/style.css`, `js/script.js` : styles et script (langue FR/EN mémorisée, console animée)
-- `service-worker.js` : fonctionnement hors ligne (réseau d'abord)
-- `images/` : CV (`cv.pdf`, `cv_anglais.pdf`) et favicon
+- `index.html` et `js/cartes.js` : la main de cartes, un projet par carte (textes FR/EN dans `P`), adresse `#tower`, `#foyer`…
+- `js/apercus.js` : aperçus vivants (tower defense remis en mouvement, serpent qui apprend par Q-learning)
+- `images/jeu/` : enseignes, dos et motif, tirés des images du tower defense de 2024
+- `html/` : projets, CV (PDF FR/EN), à propos, ce que j'aime, contact (formulaire Formspree)
+- `css/style.css` : une couleur par enseigne (`.feu` par défaut, `.poison`, `.glace`, `.vent`), clair et sombre
+- `js/script.js` : langue et thème mémorisés ; `service-worker.js` : hors ligne (réseau d'abord)
 
 Aucune dépendance externe, aucun outil de build : ouvrir `index.html` dans un navigateur.
 
